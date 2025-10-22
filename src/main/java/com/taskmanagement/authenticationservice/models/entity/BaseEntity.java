@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.model.entity;
+package com.taskmanagement.authenticationservice.models.entity;
 
 import jakarta.persistence.*;
 import lombok.Getter;

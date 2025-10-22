@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.model.dto;
+package com.taskmanagement.authenticationservice.models.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -16,14 +16,9 @@ import java.time.LocalDate;
 @Accessors(chain = true)
 public class UserResponseDTO {
 	private String username;
-
 	private String roleName;
-
 	private String fullName;
-
 	private LocalDate dob;
-
 	private String address;
-
 	private String confirmationToken;
 }

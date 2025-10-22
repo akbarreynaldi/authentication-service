@@ -1,7 +1,7 @@
-package com.taskmanagement.authenticationservice.config.security;
+package com.taskmanagement.authenticationservice.configs.security;
 
 import com.taskmanagement.authenticationservice.helpers.AppUtility;
-import com.taskmanagement.authenticationservice.model.entity.UserEntity;
+import com.taskmanagement.authenticationservice.models.entity.UserEntity;
 import com.taskmanagement.authenticationservice.services.JwtService;
 import com.taskmanagement.authenticationservice.services.UserService;
 import jakarta.servlet.FilterChain;

@@ -1,8 +1,8 @@
-package com.taskmanagement.authenticationservice.exception;
+package com.taskmanagement.authenticationservice.exceptions;
 
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
-import com.taskmanagement.authenticationservice.config.variable.AppConstants;
-import com.taskmanagement.authenticationservice.model.dto.GeneralResponseDTO;
+import com.taskmanagement.authenticationservice.configs.variable.AppConstants;
+import com.taskmanagement.authenticationservice.models.dto.GeneralResponseDTO;
 import io.jsonwebtoken.ExpiredJwtException;
 import io.jsonwebtoken.security.SignatureException;
 import org.springframework.http.HttpStatus;

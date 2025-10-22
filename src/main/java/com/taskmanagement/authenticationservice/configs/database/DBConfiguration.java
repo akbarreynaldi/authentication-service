@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.config.database;
+package com.taskmanagement.authenticationservice.configs.database;
 
 import org.springframework.boot.autoconfigure.jdbc.DataSourceProperties;
 import org.springframework.boot.context.properties.ConfigurationProperties;

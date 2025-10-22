@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.model.entity;
+package com.taskmanagement.authenticationservice.models.entity;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -40,7 +40,7 @@ public class UserEntity extends BaseEntity implements UserDetails {
 	@Column(name = "address", nullable = false, length = 150)
 	private String address;
 
-	@ManyToOne(fetch = FetchType.LAZY, optional = false)
+	@ManyToOne(fetch = FetchType.EAGER, optional = false)
 	@JoinColumn(name = "role_id", nullable = false)
 	private MRoleEntity role;
 

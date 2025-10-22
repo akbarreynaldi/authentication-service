@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.exception;
+package com.taskmanagement.authenticationservice.exceptions;
 
 public class RoleNotFoundException extends RuntimeException {
 	public RoleNotFoundException(String message) {

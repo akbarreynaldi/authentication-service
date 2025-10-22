@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.config;
+package com.taskmanagement.authenticationservice.configs;
 
 import com.taskmanagement.authenticationservice.services.UserService;
 import org.springframework.context.annotation.Bean;

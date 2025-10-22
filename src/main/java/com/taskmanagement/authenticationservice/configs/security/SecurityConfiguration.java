@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.config.security;
+package com.taskmanagement.authenticationservice.configs.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

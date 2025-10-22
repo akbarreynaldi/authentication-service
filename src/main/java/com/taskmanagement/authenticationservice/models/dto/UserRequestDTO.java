@@ -1,7 +1,8 @@
-package com.taskmanagement.authenticationservice.model.dto;
+package com.taskmanagement.authenticationservice.models.dto;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.taskmanagement.authenticationservice.config.variable.AppConstants;
+import com.taskmanagement.authenticationservice.configs.variable.AppConstants;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Past;
@@ -32,6 +33,7 @@ public class UserRequestDTO {
 	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "dd/MM/yyyy")
 	@NotNull(message = AppConstants.DOB_CANT_BE_NULL, groups = {OnRegister.class, OnUpdateUser.class})
 	@Past(message = AppConstants.DOB_MUST_BE_IN_THE_PAST, groups = {OnRegister.class, OnUpdateUser.class})
+	@Schema(type = "string", pattern = "dd/MM/yyyy", example = "05/03/1998")
 	private LocalDate dob;
 	@NotBlank(message = AppConstants.ADDRESS_CANT_BE_EMPTY, groups = {OnRegister.class, OnUpdateUser.class})
 	private String address;

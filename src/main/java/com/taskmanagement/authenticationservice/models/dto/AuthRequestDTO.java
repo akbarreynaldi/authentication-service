@@ -1,6 +1,6 @@
-package com.taskmanagement.authenticationservice.model.dto;
+package com.taskmanagement.authenticationservice.models.dto;
 
-import com.taskmanagement.authenticationservice.config.variable.AppConstants;
+import com.taskmanagement.authenticationservice.configs.variable.AppConstants;
 import jakarta.validation.constraints.NotBlank;
 import lombok.AllArgsConstructor;
 import lombok.Getter;

@@ -1,14 +1,17 @@
-package com.taskmanagement.authenticationservice.controller;
+package com.taskmanagement.authenticationservice.controllers;
 
-import com.taskmanagement.authenticationservice.config.variable.AppConstants;
-import com.taskmanagement.authenticationservice.model.dto.GeneralResponseDTO;
-import com.taskmanagement.authenticationservice.model.dto.UserRequestDTO;
-import com.taskmanagement.authenticationservice.model.dto.UserResponseDTO;
+import com.taskmanagement.authenticationservice.configs.variable.AppConstants;
+import com.taskmanagement.authenticationservice.models.dto.GeneralResponseDTO;
+import com.taskmanagement.authenticationservice.models.dto.UserBulkRequestDTO;
+import com.taskmanagement.authenticationservice.models.dto.UserRequestDTO;
+import com.taskmanagement.authenticationservice.models.dto.UserResponseDTO;
 import com.taskmanagement.authenticationservice.services.UserService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.media.Content;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -21,6 +24,8 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api/v1/user")
+@Tag(name = "User API", description = "Operations related to user management")
+@SecurityRequirement(name = "bearerAuth")
 public class UserController {
 	private final Logger log = LoggerFactory.getLogger(UserController.class);
 
@@ -78,18 +83,18 @@ public class UserController {
 		}
 	}
 
-	@GetMapping
+	@PostMapping
 	@Operation(summary = "Get all user", description = "Retrieve all user data")
 	@ApiResponses(value = {
 		@ApiResponse(responseCode = "200", description = "User found"),
 		@ApiResponse(responseCode = "404", description = "User not found"),
 		@ApiResponse(responseCode = "500", description = "Internal Error")
 	})
-	public ResponseEntity<GeneralResponseDTO<List<UserResponseDTO>>> getAllUser() {
+	public ResponseEntity<GeneralResponseDTO<List<UserResponseDTO>>> getAllUser(@RequestBody(required = false) UserBulkRequestDTO users) {
 		GeneralResponseDTO<List<UserResponseDTO>> response = new GeneralResponseDTO<>();
 
 		try {
-			List<UserResponseDTO> user = userService.getListUser();
+			List<UserResponseDTO> user = userService.getListUser(users);
 
 			return new ResponseEntity<>(response.successResponse(AppConstants.SUCCESS_MESSAGE, user), HttpStatus.OK);
 		} catch (Exception e) {

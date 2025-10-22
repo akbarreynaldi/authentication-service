@@ -14,6 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 @AllArgsConstructor
 @Accessors(chain = true)
-public class UserListRequestDTO {
+public class UserBulkRequestDTO {
 	private List<String> users = new ArrayList<>();
 }

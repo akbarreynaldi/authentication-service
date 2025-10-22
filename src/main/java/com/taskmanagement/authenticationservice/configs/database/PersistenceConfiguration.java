@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.config.database;
+package com.taskmanagement.authenticationservice.configs.database;
 
 import com.taskmanagement.authenticationservice.services.AuditorAwareService;
 import org.springframework.context.annotation.Bean;

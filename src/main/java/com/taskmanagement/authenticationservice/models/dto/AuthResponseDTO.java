@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.model.dto;
+package com.taskmanagement.authenticationservice.models.dto;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;

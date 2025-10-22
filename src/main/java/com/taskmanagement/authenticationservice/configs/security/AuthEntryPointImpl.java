@@ -1,7 +1,7 @@
-package com.taskmanagement.authenticationservice.config.security;
+package com.taskmanagement.authenticationservice.configs.security;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.taskmanagement.authenticationservice.model.dto.GeneralResponseDTO;
+import com.taskmanagement.authenticationservice.models.dto.GeneralResponseDTO;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;

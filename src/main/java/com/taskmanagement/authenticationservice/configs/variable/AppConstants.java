@@ -1,4 +1,4 @@
-package com.taskmanagement.authenticationservice.config.variable;
+package com.taskmanagement.authenticationservice.configs.variable;
 
 public class AppConstants {
 	public static final String SYSTEM = "system";
@@ -19,12 +19,8 @@ public class AppConstants {
 	public static final String DATE_MUST_BE_CORRECT_FORMAT = "Date field must be in format dd/MM/yyyy";
 	public static final String INVALID_USERNAME_PASSWORD = "Invalid username or password";
 	public static final String USER_ALREADY_EXISTS = "User already exists";
+	public static final String PASSWORD_AND_CONFIRMATION_PASSWORD_NOT_MATCH = "Password and confirmation password are not match";
 	public static final String USER_NOT_FOUND = "User not found";
 	public static final String ROLE_NOT_FOUND = "Role not found";
 	public static final String CONFIRMATION_TOKEN_NOT_VALID = "Confirmation token not valid";
-
-	public interface APP {
-		String APP_NAME = "authentication-service";
-	}
-
 }

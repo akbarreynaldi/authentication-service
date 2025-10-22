@@ -1,11 +1,12 @@
-package com.taskmanagement.authenticationservice.controller;
+package com.taskmanagement.authenticationservice.controllers;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.taskmanagement.authenticationservice.config.variable.AppConstants;
-import com.taskmanagement.authenticationservice.model.dto.*;
-import com.taskmanagement.authenticationservice.model.entity.UserEntity;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.taskmanagement.authenticationservice.configs.variable.AppConstants;
+import com.taskmanagement.authenticationservice.models.dto.*;
+import com.taskmanagement.authenticationservice.models.entity.UserEntity;
 import com.taskmanagement.authenticationservice.services.JwtService;
 import com.taskmanagement.authenticationservice.services.UserService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -50,6 +51,7 @@ public class AuthController {
 		this.userService = userService;
 		this.mapper = new ObjectMapper();
 		this.mapper.setSerializationInclusion(JsonInclude.Include.NON_NULL);
+		this.mapper.disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
 	}
 
 	@PostMapping("/signup")
@@ -63,7 +65,7 @@ public class AuthController {
 	public ResponseEntity<GeneralResponseDTO<UserResponseDTO>> register(@Validated(UserRequestDTO.OnRegister.class) @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "User details", required = true) @RequestBody UserRequestDTO request) throws JsonProcessingException {
 		GeneralResponseDTO<UserResponseDTO> response = new GeneralResponseDTO<>();
 
-		log.info("Incoming request to register User: {}", mapper.writeValueAsString(request));
+		log.info("Incoming request to register User: {}", request);
 
 		try {
 			log.info("Check is username is already in use");
@@ -71,6 +73,10 @@ public class AuthController {
 			if (Boolean.TRUE.equals(existUser)) {
 				log.error("Error registering user cause: {}", AppConstants.USER_ALREADY_EXISTS);
 				return new ResponseEntity<>(response.errorResponse(AppConstants.USER_ALREADY_EXISTS), HttpStatus.CONFLICT);
+			}
+
+			if (!request.getPassword().equals(request.getConfirmPassword())) {
+				return new ResponseEntity<>(response.errorResponse(AppConstants.PASSWORD_AND_CONFIRMATION_PASSWORD_NOT_MATCH), HttpStatus.BAD_REQUEST);
 			}
 
 			log.info("Register user to database");
@@ -93,7 +99,7 @@ public class AuthController {
 	})
 	public ResponseEntity<GeneralResponseDTO<AuthResponseDTO>> authenticate(@Validated @io.swagger.v3.oas.annotations.parameters.RequestBody(description = "Login details", required = true) @RequestBody AuthRequestDTO request) throws JsonProcessingException {
 		GeneralResponseDTO<AuthResponseDTO> response = new GeneralResponseDTO<>();
-		log.info("Incoming request to register User: {}", mapper.writeValueAsString(request));
+		log.info("Incoming request to authenticate User: {}", mapper.writeValueAsString(request));
 
 		try {
 			log.info("Check user by username to database");
@@ -101,6 +107,7 @@ public class AuthController {
 
 			log.info("Check is password match");
 			if (!passwordEncoder.matches(request.getPassword(), user.getPasswordHash())) {
+				userService.updateLoginAttempt(request);
 				log.error(AppConstants.INVALID_USERNAME_PASSWORD);
 				return new ResponseEntity<>(response.errorResponse(AppConstants.INVALID_USERNAME_PASSWORD), HttpStatus.UNAUTHORIZED);
 			}
@@ -114,6 +121,7 @@ public class AuthController {
 			log.info("Generate Token");
 			String token = jwtService.generateToken(user);
 			AuthResponseDTO authResponse = new AuthResponseDTO(user.getUsername(), user.getRole().getRoleName(), token);
+			userService.resetLoginAttempt(request);
 
 			return new ResponseEntity<>(response.successResponse(AppConstants.SUCCESS_MESSAGE, authResponse), HttpStatus.OK);
 		} catch (Exception e) {

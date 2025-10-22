@@ -1,14 +1,16 @@
-package com.taskmanagement.authenticationservice.services.impl;
+package com.taskmanagement.authenticationservice.services;
 
-import com.taskmanagement.authenticationservice.config.AppConstants;
+import com.taskmanagement.authenticationservice.configs.variable.AppConstants;
 import lombok.NonNull;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.stereotype.Component;
 
 import java.util.Optional;
 
-public class AuditorAwareImpl implements AuditorAware<String> {
+@Component
+public class AuditorAwareService implements AuditorAware<String> {
 	@NonNull
 	@Override
 	public Optional<String> getCurrentAuditor() {
